@@ -1,20 +1,50 @@
 # Lesson 02: AI Debugging & Refactoring
 
 ## เนื้อหา (Content)
-* **Error debugging:** copy error + stack trace ทั้งหมด + relevant code → "อธิบาย error นี้ หาสาเหตุ และเสนอ fix"
-* **Log analysis:** paste logs → "หา anomaly, pattern ที่ผิดปกติ และบอกว่า error น่าจะเกิดจากอะไร"
-* **Refactoring workflow:** "refactor function นี้ให้ readable ขึ้น ลด complexity อธิบาย trade-offs ของ approach ที่เลือก"
-* **Performance optimization:** "วิเคราะห์ function นี้ หา N+1 query, unnecessary re-renders, หรือ expensive operations"
-* **Test generation:** "เขียน unit tests สำหรับ function นี้ cover edge cases ด้วย โดยเฉพาะ null, empty, boundary values"
+### Debugging with AI: เลิกเดาสุ่ม แล้วใช้ AI ช่วยหาต้นตอ
+หนึ่งในงานที่กินเวลา Developer มากที่สุดคือการไล่หา Bug การใช้ AI ช่วย Debug ไม่ใช่แค่การโยน Error เข้าไปให้มันแก้ แต่คือการส่ง "บริบท" ที่ถูกต้องเพื่อให้ AI วิเคราะห์สาเหตุที่แท้จริง (Root Cause Analysis)
+
+**เทคนิคการ Debug ที่ทรงพลัง:**
+-   **Error Analysis:** ก๊อปปี้ Error Message + Stack Trace ทั้งหมด + โค้ดที่เกี่ยวข้อง วางให้ AI แล้วถามว่า "อธิบายว่าทำไมถึงเกิด error นี้ และเสนอวิธีแก้ 3 แบบ"
+-   **Log Interpretation:** โยน Log ยาวๆ ที่อ่านยากให้ AI สรุปหาความผิดปกติ (Anomaly) "ช่วยหาว่าใน log นี้มีเหตุการณ์อะไรที่ดูไม่ปกติก่อนแอปจะล่มบ้าง?"
+
+### Refactoring Workflow: ปรับโฉมโค้ดเก่าให้ทันสมัยและอ่านง่าย
+การ Refactor ด้วย AI ช่วยลดความเสี่ยงที่ระบบจะพัง:
+-   **Complexity Reduction:** "ฟังก์ชันนี้มี logic ซับซ้อนเกินไป ช่วย refactor ให้แยกออกมาเป็นฟังก์ชันย่อยๆ ที่อ่านง่ายขึ้น (Readable) และเทสได้ง่ายขึ้น (Testable)"
+-   **Design Pattern Update:** "ช่วยเปลี่ยนการเขียนแบบ Callback ให้เป็น Async/Await ทั้งหมดในไฟล์นี้"
+-   **Naming Improvement:** ให้ AI แนะนำชื่อตัวแปรหรือฟังก์ชันที่สื่อความหมายได้ดีขึ้นตามมาตรฐานการเขียนโค้ดสากล
+
+### Performance Optimization: ทำแอปให้เร็วขึ้นด้วยสายตา AI
+AI สามารถมองหาจุดที่เป็นคอขวด (Bottleneck) ที่มนุษย์อาจมองข้าม:
+-   **Database Queries:** "ตรวจสอบฟังก์ชันนี้ว่ามีปัญหา N+1 Query หรือไม่ และช่วยเสนอวิธีแก้ด้วยการใช้ `eager loading` หรือการทำ `indexing` ที่เหมาะสม"
+-   **Frontend Performance:** หาจุดที่มีการ Re-render เกินความจำเป็นใน React หรือการคำนวณที่กินทรัพยากรสูง (Expensive Operations)
+-   **Resource Management:** ค้นหาจุดเสี่ยงที่อาจทำให้เกิด Memory Leak หรือการลืมปิดการเชื่อมต่อฐานข้อมูล
+
+### Test Generation: ให้ AI ช่วยเขียน "เกราะป้องกัน" บั๊ก
+งานเขียน Test คือสิ่งที่ AI ทำได้ดีและเร็วมาก:
+-   **Unit Testing:** "เขียน Unit Test สำหรับฟังก์ชันนี้โดยใช้ Jest ให้ครอบคลุมทุก Edge Case รวมถึงกรณีข้อมูลเป็น Null, ข้อมูลว่าง (Empty), และค่าที่ขอบเขตสูงสุด (Boundary Values)"
+-   **Integration Testing:** "ร่างแผนการทำ Integration Test สำหรับระบบชำระเงินนี้ว่าต้องจำลอง (Mock) ข้อมูลอะไรบ้าง"
+-   **Regression Test:** เมื่อแก้บั๊กแล้ว ให้ AI ช่วยเขียน Test เคสที่ป้องกันไม่ให้บั๊กเดิมกลับมาอีก
+
+### AI-Driven Refactoring Cycle
+1.  **Analyze:** ให้ AI วิเคราะห์จุดอ่อนของโค้ดปัจจุบัน
+2.  **Plan:** สั่ง AI ร่างแผนการแก้โค้ดโดยไม่ให้กระทบฟีเจอร์เดิม
+3.  **Execute:** ใช้ AI ช่วยลงมือแก้ทีละส่วน
+4.  **Verify:** ให้ AI ช่วยเขียน Test เพื่อยืนยันว่าโค้ดที่แก้ทำงานถูกต้อง 100%
 
 ## Demo ในบทเรียน
-* Debug real error
-* Optimize codeจริง
+* การใช้ AI ไล่หา Root Cause ของโปรเจกต์ที่มีความซับซ้อนข้ามหลายไฟล์
+* การ Refactor Legacy Code ที่อ่านยากให้กลายเป็น Clean Code ในไม่กี่วินาที
+* การใช้ AI เพิ่ม Code Coverage ให้กับโปรเจกต์ด้วย Unit Test อัตโนมัติ
 
 ## เครื่องมือที่ใช้ (Tools)
-* Cursor
-* Claude Code
-* Claude
+* **Cursor (Composer):** เครื่องมือที่ช่วย Refactor โค้ดข้ามหลายไฟล์ได้พร้อมกัน
+* **Claude.ai:** เก่งมากในเรื่องการอธิบาย Logic ซับซ้อนและการวางแผนแก้ไข
+* **Claude Code:** ใช้แก้บั๊กและรันเทสผ่าน Terminal ได้ทันที
 
 ## ✦ ลองทำได้เลย (Takeaway)
-ครั้งต่อไปที่เจอ bug ให้ paste error + code + context ทั้งหมดใน Claude แทนที่จะ Google — เปรียบ speed ในการหา solution
+ครั้งต่อไปที่คุณเจอ Bug หรือ Error:
+1.  อย่าเพิ่งรีบ Google หรือเข้า Stack Overflow!
+2.  ลองส่ง **Error + Stack Trace + โค้ดที่เกี่ยวข้อง** ให้ AI วิเคราะห์ก่อน
+3.  เปรียบเทียบเวลาและความแม่นยำในการหาคำตอบระหว่างการหาเองกับการใช้ AI ช่วย
+คุณจะพบว่า AI คือ "คู่หู Debug" ที่ประหยัดเวลาคุณไปได้มหาศาล!

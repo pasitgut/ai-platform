@@ -3,7 +3,7 @@ import PromptGenerator from "@/components/PromptGenerator";
 
 export const metadata = {
   title: "Prompt Generator — สร้าง Prompt คุณภาพสูงด้วย Framework มาตรฐาน",
-  description: "เครื่องมือช่วยสร้าง Prompt โดยใช้ Framework ต่างๆ เช่น RTF, CREATE, PAS เพื่อให้ได้ผลลัพธ์จาก AI ที่แม่นยำที่สุด",
+  description: "เครื่องมือช่วยสร้าง Prompt โดยใช้ Framework ต่างๆ เช่น RTF, CREATE, PAS, RACE, CO-STAR เพื่อให้ได้ผลลัพธ์จาก AI ที่แม่นยำที่สุด",
 };
 
 export default function PromptGeneratorPage() {

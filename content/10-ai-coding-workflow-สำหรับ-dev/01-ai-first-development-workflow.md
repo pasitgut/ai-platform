@@ -1,20 +1,54 @@
 # Lesson 01: AI-First Development Workflow
 
 ## เนื้อหา (Content)
-* **Spec-driven development:** เขียน spec ให้ชัดเจนก่อน → AI ช่วย design architecture → code → test — ไม่ใช่ vibe coding
-* **Planning-first:** "ก่อนเขียนโค้ด วางแผน architecture, data model, API design ให้ก่อน" → approve → เขียน code
-* **AI pair programming:** เขียนโค้ดพร้อม AI ใน Cursor — AI เข้าใจ codebase ทั้งหมด suggest การเปลี่ยนแปลงที่ consistent
-* **Code review workflow:** "review code นี้ในมุม security, performance, readability, และ edge cases" → AI เป็น senior reviewer
-* **Documentation generation:** "เขียน JSDoc/docstring สำหรับทุก function ใน file นี้" + "สร้าง README สำหรับ project นี้"
+### AI-First Workflow: เปลี่ยนจาก "คนเขียนโค้ด" เป็น "สถาปนิกและผู้ควบคุม"
+การเขียนโค้ดในยุค AI ไม่ใช่การให้ AI เขียนมั่วๆ แบบไม่มีทิศทาง (Vibe Coding) แต่คือการใช้ AI เป็นเครื่องมือช่วยขยายศักยภาพในทุกขั้นตอนของ Software Development Life Cycle (SDLC) โดยที่เรายังคงเป็นผู้ถือหางเสือหลักในการตัดสินใจ
+
+**หัวใจสำคัญ:**
+แทนที่จะกระโดดลงไปเขียนโค้ดทันที เราจะใช้ AI ช่วยในขั้นตอนการคิดและวางแผนก่อน เพื่อลดความผิดพลาดในระยะยาว
+
+### Spec-driven Development: เขียน "พิมพ์เขียว" ให้ชัดเจนก่อนลงมือ
+จุดอ่อนที่ใหญ่ที่สุดของการใช้ AI คือความกำกวม วิธีแก้คือการเขียน Specification (Spec) ที่ชัดเจน:
+-   **Architecture Design:** ให้ AI ช่วยเปรียบเทียบข้อดี-ข้อเสียของ Tech Stack ต่างๆ สำหรับโปรเจกต์ใหม่
+-   **Data Modeling:** สั่ง AI ว่า "ออกแบบ Database Schema สำหรับระบบ E-commerce ที่รองรับการทำ Flash Sale"
+-   **API Design:** ให้ AI ร่าง OpenAPI Spec หรือพิกัดของ Endpoint ต่างๆ ก่อนเริ่มเขียน Logic
+
+### Planning-first: "วางแผนให้จบ ก่อนกดคีย์บอร์ด"
+ก่อนจะให้ AI เขียนโค้ดแม้แต่บรรทัดเดียว ให้ใช้คำสั่งประเภท:
+> "ช่วยวางแผนขั้นตอนการ Implement ฟีเจอร์ User Authentication โดยใช้ JWT และบอกไฟล์ที่ต้องสร้างหรือแก้ไขทั้งหมดมาเป็นลำดับขั้นตอน"
+เมื่อเรา Approve แผนงานแล้ว AI จะสามารถเขียนโค้ดแต่ละส่วนได้อย่างแม่นยำและสม่ำเสมอ (Consistent)
+
+### AI Pair Programming: เพื่อนคู่คิดใน Code Editor
+การใช้เครื่องมืออย่าง Cursor หรือ GitHub Copilot ไม่ใช่แค่การ Auto-complete แต่คือการคุยกับ codebase ทั้งหมด:
+-   **Context-aware Suggestions:** AI จะแนะนำโค้ดที่เข้ากับ Style และ Library ที่คุณใช้อยู่ในโปรเจกต์จริงๆ
+-   **Code Explanation:** "ฟังก์ชันนี้ในโปรเจกต์เราทำงานยังไง? เชื่อมต่อกับส่วนไหนบ้าง?"
+-   **Seamless Refactoring:** สั่งแก้ชื่อตัวแปรหรือโครงสร้างโค้ดทั้งไฟล์ได้ในไม่กี่วินาที
+
+### AI Code Review: ให้ Senior AI ช่วยตรวจงาน
+ก่อนจะส่ง Pull Request (PR) ให้มนุษย์ตรวจ ให้ AI ทำหน้าที่เป็น Senior Developer คนแรก:
+-   **Security Check:** หาจุดที่อาจเกิด SQL Injection หรือช่องโหว่ของสิทธิ์การเข้าถึง
+-   **Performance Check:** ตรวจหา N+1 Query หรือจุดที่ทำให้ Memory Leak
+-   **Readability:** ให้ AI แนะนำวิธีเปลี่ยนชื่อฟังก์ชันหรือโครงสร้างเพื่อให้คนอื่นอ่านเข้าใจง่ายขึ้น
+
+### Documentation Generation: งานที่ Dev เบื่อ แต่ AI รัก
+ใช้ AI จัดการงานเอกสารที่จำเป็นแต่ใช้เวลานาน:
+-   **Auto-docstrings:** เขียน JSDoc, Docstrings หรือคำอธิบายฟังก์ชันให้อัตโนมัติ
+-   **README System:** "จากโค้ดทั้งหมดในโฟลเดอร์นี้ ช่วยสร้าง README.md ที่อธิบายวิธีติดตั้งและวิธีใช้งาน API อย่างละเอียด"
+-   **Changelog:** สั่งให้ AI สรุปสิ่งที่เปลี่ยนแปลงจากการ commit ล่าสุด
 
 ## Demo ในบทเรียน
-* สร้าง mini app ตั้งแต่ต้น
+* การใช้ Cursor ในการสร้างฟีเจอร์ใหม่ตั้งแต่ศูนย์จนถึงขั้นรันได้จริง
+* การเขียน System Design Doc ด้วย AI และการแปลงเป็นโค้ด
+* การทำ Code Review อัตโนมัติใน Terminal
 
 ## เครื่องมือที่ใช้ (Tools)
-* Cursor
-* Claude Code
-* GitHub Copilot
-* Gemini CLI
+* **Cursor:** Code Editor ที่ดีที่สุดสำหรับการทำงานร่วมกับ AI ในตอนนี้
+* **Claude Code / Gemini CLI:** สำหรับการรันคำสั่งแก้ไขโค้ดผ่าน Terminal
+* **GitHub Copilot:** มาตรฐานสำหรับการช่วยเขียนโค้ดใน VS Code / IntelliJ
 
 ## ✦ ลองทำได้เลย (Takeaway)
-ครั้งต่อไปที่เริ่ม feature ใหม่ ให้ AI วางแผน architecture ก่อน แล้ว critique แผนนั้น ก่อนเขียนโค้ดแม้แต่บรรทัดเดียว
+ครั้งต่อไปที่คุณจะเริ่มโปรเจกต์ใหม่ หรือเพิ่ม Feature ใหม่:
+1.  ห้ามเขียนโค้ดทันที! ให้ AI **"ร่างแผนการทำงาน"** ออกมาเป็นข้อๆ ก่อน
+2.  ให้ AI **"วิจารณ์แผน"** ของตัวเองเพื่อหาจุดอ่อน
+3.  เมื่อแผนนิ่งแล้ว ค่อยให้ AI ช่วย **"Implement"** ทีละส่วนตามแผนนั้น
+ลองดูว่าวิธีนี้ช่วยให้โค้ดของคุณสะอาดและมีบั๊กน้อยลงขนาดไหน!

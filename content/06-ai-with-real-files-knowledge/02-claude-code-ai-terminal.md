@@ -1,21 +1,49 @@
 # Lesson 02: Claude Code & AI Terminal
 
 ## เนื้อหา (Content)
-* **Claude Code:** AI ที่ทำงานใน terminal — อ่านทั้ง codebase, เขียนโค้ด, รัน commands, commit ได้ ไม่ต้อง copy-paste
-* **Gemini CLI:** ของฟรีจาก Google, context window ใหญ่มาก (1M tokens) เหมาะกับ codebase ขนาดใหญ่
-* **Use cases จริง:** summarize project, หา bug, refactor code, generate docs, เขียน test, อธิบาย legacy code
-* **Setup Claude Code:** npm install -g @anthropic-ai/claude-code → claude auth → cd [project] → claude แล้วเริ่มคุยได้เลย
-* Power move: "อ่าน codebase นี้ทั้งหมด แล้วสร้าง ARCHITECTURE.md ที่อธิบาย structure, patterns, และ key decisions"
+### ก้าวข้ามขีดจำกัดของ Browser ด้วย AI ที่ทำงานใน Terminal
+แม้การก๊อปปี้โค้ดไปวางในแชทจะสะดวก แต่มันก็มีข้อจำกัดเรื่องปริมาณข้อมูลและความต่อเนื่อง AI Terminal คือเครื่องมือที่รันอยู่บนเครื่องเราจริงๆ ทำให้มัน "เห็น" ไฟล์ทั้งหมดในโปรเจกต์ และสามารถรันคำสั่งต่างๆ แทนเราได้โดยไม่ต้องสลับหน้าจอไปมา
+
+**ตัวอย่างการทำงาน:**
+*   **มนุษย์:** "ช่วยหาจุดที่ทำให้แอปโหลดช้าในหน้านี้หน่อย"
+*   **AI:** (ค้นหาไฟล์ → อ่านโค้ด → เจอ query ที่ไม่มี index → เขียนโค้ดแก้ → รัน test ให้ดูผล)
+*   **Result:** แก้ปัญหาจบในคำสั่งเดียว
+
+### Claude Code: ผู้ช่วยอัจฉริยะที่ไม่ได้มาแค่ "คุย" แต่มาเพื่อ "ทำ"
+Claude Code คือ Agent ที่เก่งกาจที่สุดในตอนนี้สำหรับสาย Dev มันสามารถอ่าน codebase, แก้ไขไฟล์, รัน build commands และแม้กระทั่งสั่ง git commit ให้เราเสร็จสรรพ
+-   **Deep Insight:** มันสามารถวิเคราะห์ logic ข้ามไฟล์ที่ซับซ้อนได้แม่นยำมาก
+-   **Real Execution:** สั่งให้มัน `npm test` หรือ `go build` เพื่อเช็คว่าโค้ดที่มันแก้ใช้งานได้จริงหรือไม่
+-   **Terminal Native:** ทำงานร่วมกับเครื่องมือที่เรามีอยู่แล้ว เช่น git, grep, find ได้ทันที
+
+### Gemini CLI: ขุมพลัง Context มหาศาลในมือคุณ
+ถ้าโปรเจกต์ของคุณมีขนาดใหญ่มากจน Claude Code เริ่มรับไม่ไหว Gemini CLI คือทางออกด้วย Context Window ขนาด 1-2 ล้าน tokens
+-   **ของฟรีและดี:** ปัจจุบันยังเปิดให้ใช้งานได้ฟรี (ตามโควต้า) ผ่าน API Key
+-   **Massive Reading:** เหมาะกับการส่ง "ทั้งโฟลเดอร์" เข้าไปเพื่อให้ AI สรุป architecture หรือหา bug ที่ซ่อนอยู่ลึกๆ
+-   **Automation:** ใช้เขียน script เพื่อทำความสะอาดโค้ด (Refactor) ทั้งโปรเจกต์ได้ในครั้งเดียว
+
+### Workflow ใหม่: จาก "Search & Paste" สู่ "Direct Command"
+การใช้ AI Terminal จะเปลี่ยนวิธีที่คุณทำงานไปอย่างสิ้นเชิง:
+1.  **Exploration:** "ไฟล์ไหนที่ทำหน้าที่จัดการเรื่อง session ของ user?"
+2.  **Refactoring:** "ช่วยเปลี่ยนการใช้ `var` เป็น `const` ให้ทั้งโปรเจกต์หน่อย"
+3.  **Debugging:** "รัน test นี้แล้วถ้าพัง ช่วยแก้ให้มันผ่านด้วย"
+4.  **Documentation:** "อ่านโค้ดทั้งหมดแล้วเขียน `README.md` ใหม่ให้ละเอียดกว่าเดิม"
+
+### ความปลอดภัยและการควบคุม (Safety First)
+แม้ AI จะเก่ง แต่เราต้องเป็นคนควบคุมเสมอ
+-   **Review before Commit:** ตรวจสอบโค้ดที่ AI แก้ไขก่อนจะกดยอมรับเสมอ
+-   **Git Integration:** แนะนำให้ใช้ AI ในตอนที่ git status สะอาด เพื่อให้เราย้อนกลับ (rollback) ได้ง่ายหาก AI ทำพัง
+-   **Token Usage:** ระวังเรื่องจำนวน token ในโปรเจกต์ที่ใหญ่มากเกินไป เพราะอาจทำให้เสียค่าใช้จ่ายสูง (หากใช้รุ่นเสียเงิน)
 
 ## Demo ในบทเรียน
-* ติดตั้งและ setup
-* Summarize project
-* Refactor code จริง
+* การติดตั้งและตั้งค่า API Key สำหรับ Claude Code และ Gemini CLI
+* สั่ง AI ให้ "Onboard" เราเข้าสู่โปรเจกต์ใหม่ที่ไม่เคยเห็นมาก่อน
+* การใช้ AI แก้ไขบั๊กจาก Log ที่ได้รับใน Terminal โดยตรง
 
 ## เครื่องมือที่ใช้ (Tools)
-* Claude Code
-* Gemini CLI
-* Cursor
+* **Claude Code:** AI Agent จาก Anthropic ที่รันใน terminal
+* **Gemini CLI:** เครื่องมือสั่งการ Gemini ผ่าน command line
+* **Cursor:** Code editor ที่มี AI Terminal ฝังมาในตัว (สำหรับคนไม่ถนัดรันคำสั่งเอง)
 
 ## ✦ ลองทำได้เลย (Takeaway)
-ติดตั้ง Claude Code หรือ Gemini CLI แล้วลอง "explain this codebase" หรือ "find potential bugs" ใน project จริง
+ลองติดตั้ง Claude Code (หรือ Gemini CLI) แล้วเข้าไปที่โปรเจกต์ที่คุณทำค้างไว้ แล้วลองพิมพ์คำสั่ง:
+> "Analyze this codebase and find 3 potential security risks or performance bottlenecks."

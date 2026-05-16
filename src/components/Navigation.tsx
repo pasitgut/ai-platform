@@ -14,7 +14,7 @@ export default function Navigation() {
         </Link>
         <ul className="hidden md:flex items-center gap-1 list-none">
           <li><Link href="/#modules" className="text-[13px] text-[var(--text-secondary)] no-underline px-3 py-1.5 rounded-[var(--radius-sm)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text-primary)]">หลักสูตร</Link></li>
-          <li><Link href="/#outcomes" className="text-[13px] text-[var(--text-secondary)] no-underline px-3 py-1.5 rounded-[var(--radius-sm)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text-primary)]">ที่เรียนได้</Link></li>
+          <li><Link href="/workflows" className="text-[13px] text-[var(--text-secondary)] no-underline px-3 py-1.5 rounded-[var(--radius-sm)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text-primary)] font-medium">Workflows</Link></li>
           <li><Link href="/prompt-generator" className="text-[13px] text-[var(--text-secondary)] no-underline px-3 py-1.5 rounded-[var(--radius-sm)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text-primary)] font-medium">Prompt Generator</Link></li>
           <li><Link href="/#tips" className="text-[13px] text-[var(--text-secondary)] no-underline px-3 py-1.5 rounded-[var(--radius-sm)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text-primary)]">เคล็ดลับ</Link></li>
           <li><Link href="/#bonus" className="text-[13px] text-[var(--text-secondary)] no-underline px-3 py-1.5 rounded-[var(--radius-sm)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text-primary)]">Bonus</Link></li>
@@ -37,7 +37,7 @@ export default function Navigation() {
       {/* Mobile Menu */}
       <div className={`${isOpen ? 'flex' : 'hidden'} md:hidden flex-col bg-[var(--off-white)] border-b border-[var(--border)] px-6 py-3 pb-5 gap-1`}>
         <Link href="/#modules" onClick={() => setIsOpen(false)} className="text-[14px] text-[var(--text-secondary)] no-underline py-2.5 border-b border-[var(--border)]">หลักสูตร</Link>
-        <Link href="/#outcomes" onClick={() => setIsOpen(false)} className="text-[14px] text-[var(--text-secondary)] no-underline py-2.5 border-b border-[var(--border)]">ที่เรียนได้</Link>
+        <Link href="/workflows" onClick={() => setIsOpen(false)} className="text-[14px] text-[var(--text-secondary)] no-underline py-2.5 border-b border-[var(--border)] font-medium">Workflows</Link>
         <Link href="/prompt-generator" onClick={() => setIsOpen(false)} className="text-[14px] text-[var(--text-secondary)] no-underline py-2.5 border-b border-[var(--border)] font-medium text-[var(--accent)]">Prompt Generator</Link>
         <Link href="/#tips" onClick={() => setIsOpen(false)} className="text-[14px] text-[var(--text-secondary)] no-underline py-2.5 border-b border-[var(--border)]">เคล็ดลับ</Link>
         <Link href="/#bonus" onClick={() => setIsOpen(false)} className="text-[14px] text-[var(--text-secondary)] no-underline py-2.5">Bonus</Link>

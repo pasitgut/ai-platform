@@ -1,16 +1,37 @@
 # Lesson 03: Custom GPTs / Gems / Claude Projects
 
 ## เนื้อหา (Content)
-* **Claude Projects:** สร้าง AI ที่มี instructions ถาวร + knowledge files → share กับทีมได้ → ทุกคนใช้ AI เดียวกัน
-* **Knowledge injection:** upload เอกสาร SOP, brand guide, product docs, FAQ → AI อ้างอิงได้ตลอดโดยไม่ต้อง re-upload
-* **Use cases ที่ work ดีมาก:** HR FAQ bot, customer support assistant, sales pitch helper, writing style enforcer, project manager AI
-* **Custom GPT design:** define knowledge base → write system prompt → test edge cases → iterate → share
-* ความสำเร็จของ custom AI ขึ้นอยู่กับ quality ของ instruction และ knowledge files — garbage in, garbage out
+### Custom AI: สร้าง "ผู้เชี่ยวชาญส่วนตัว" ที่รู้จักคุณและบริษัทคุณดีที่สุด
+มาถึงยุคที่เราไม่ต้องเสียเวลาเทรน AI ใหม่ทุกครั้งที่เริ่มโปรเจกต์ เครื่องมืออย่าง **Claude Projects** หรือ **Custom GPTs** ช่วยให้เราสร้าง AI ที่มี "คลังความรู้ส่วนตัว" และ "คำสั่งเฉพาะทาง" ที่ถาวรได้ ทำให้ AI เข้าใจบริบทเฉพาะตัวของคุณทันทีที่เริ่มใช้งาน
 
-## เครื่องมือที่ใช้ (Tools)
-* Claude Projects
-* Custom GPTs
-* Gemini Gems
+**ความต่างที่สำคัญ:**
+แชทบอทปกติเหมือน "พนักงานใหม่" ที่เก่งแต่ไม่รู้อะไรเลยเกี่ยวกับคุณ ส่วน Custom AI เหมือน "พนักงานเก่าที่รู้ใจ" เพราะมันเห็นคู่มือบริษัท (SOP), สไตล์การเขียน และเป้าหมายของคุณอยู่แล้ว
+
+### Knowledge Injection: การเติม "ความจำถาวร" ให้ AI
+หัวใจสำคัญของ Custom AI คือการอัพโหลดไฟล์ความรู้ (Knowledge Files) ที่จำเป็นเข้าไป:
+*   **Brand Voice & Guide:** เพื่อให้ AI เขียนข้อความได้ตรงตาม tone ของแบรนด์คุณเป๊ะๆ
+*   **SOP & Policy:** เพื่อให้ AI ตอบคำถามพนักงานหรือลูกค้าได้อย่างถูกต้องตามระเบียบ
+*   **Previous Works:** อัพโหลดตัวอย่างงานที่ "ดีที่สุด" ของคุณ เพื่อให้ AI ใช้เป็นมาตรฐานในการทำชิ้นงานต่อไป
+
+### Use Cases ที่ใช้งานได้จริงและทรงพลัง
+1.  **HR FAQ Bot:** อัพโหลดระเบียบสวัสดิการบริษัท ให้พนักงานถามเรื่องวันลาหรือประกันสังคมได้ 24 ชม.
+2.  **Sales Pitch Helper:** ใส่ข้อมูลสินค้าและ Objection Handling เพื่อให้ AI ช่วยเตรียมคำตอบเมื่อลูกค้าปฏิเสธ
+3.  **Content Generator:** ใส่บทความเก่าๆ ที่เคยปัง เพื่อให้ AI ช่วยร่างบทความใหม่ในแนวเดิม
+4.  **Style Enforcer:** สำหรับทีมที่มีคนหลายคน ให้ AI ตัวนี้ตรวจงานทุกคนเพื่อให้ได้สไตล์การสื่อสารเดียวกัน
+
+### หัวใจของความสำเร็จ: Garbage In, Garbage Out (GIGO)
+Custom AI จะฉลาดเท่ากับข้อมูลที่คุณให้มันเท่านั้น:
+-   **Quality Matters:** เลือกเฉพาะเอกสารที่ทันสมัยและถูกต้องที่สุด
+-   **Clear Instructions:** เขียน System Prompt ให้ชัดเจนว่ามันควรใช้วิธีหาคำตอบจากไฟล์ที่อัพโหลดไว้อย่างไร (เช่น "ให้อ้างอิงจากไฟล์ SOP เป็นอันดับแรกเสมอ")
+-   **Iterate:** ทดสอบถามคำถามยากๆ แล้วปรับจูนคำสั่ง (Instruction) จนกว่าจะได้คำตอบที่เป๊ะ 100%
+
+### เครื่องมือที่ใช้ (Tools)
+*   **Claude Projects:** ใช้งานง่าย จัดระเบียบไฟล์ความรู้ได้ดีมาก เหมาะสำหรับทีมที่ใช้ Claude
+*   **Custom GPTs:** ยืดหยุ่นสูง เชื่อมต่อกับแอปอื่นผ่าน Actions ได้ (สำหรับผู้ใช้ ChatGPT Plus)
+*   **Gemini Gems:** ตัวเลือกใหม่สำหรับสาย Google Workspace ที่ต้องการความสะดวก
 
 ## ✦ ลองทำได้เลย (Takeaway)
-สร้าง Claude Project สำหรับงานหลักของคุณ: เขียน instructions 200 คำ + upload 3–5 เอกสาร reference → ทดสอบกับ 10 คำถาม
+สร้าง **Claude Project** (หรือ Custom GPT) สำหรับงานหลักของคุณ 1 อย่าง:
+1.  อัพโหลดเอกสารอ้างอิง 3 ชิ้น (เช่น คู่มือ, ตัวอย่างงานเก่า, แผนงาน)
+2.  เขียน System Prompt สั้นๆ (ประมาณ 200 คำ) กำหนดบทบาทและวิธีทำงาน
+3.  ลองถามคำถามที่ "ยากที่สุด" ดูว่ามันตอบได้ถูกใจคุณไหม!

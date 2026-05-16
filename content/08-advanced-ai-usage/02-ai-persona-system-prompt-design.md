@@ -1,11 +1,33 @@
 # Lesson 02: AI Persona & System Prompt Design
 
 ## เนื้อหา (Content)
-* **System prompt** = คำสั่งถาวรที่กำหนด "บุคลิก" "ความเชี่ยวชาญ" และ "ขอบเขต" ของ AI ก่อนสนทนาเริ่ม
-* **Persona design elements:** Role + Domain expertise + Communication style + Tone + Constraints + Output format preferences
-* **ตัวอย่าง persona ดี:** "คุณคือ senior product strategist ที่เชี่ยวชาญ B2B SaaS ตอบตรงประเด็น ไม่พูดเยิ่นเย้อ ถามกลับถ้าข้อมูลไม่พอ ให้ recommendation ที่ actionable เสมอ"
-* **Custom Instructions ใน Claude:** ใส่ใน Project instructions → ทุก conversation ใน Project จะ inherit persona นั้น
-* Workshop: สร้าง persona สำหรับ งาน writing, งาน analysis, งาน coding, งาน brainstorming — แต่ละ persona แตกต่างกัน
+### System Prompt: การกำหนด "ตัวตน" ให้ AI ก่อนเริ่มสนทนา
+System Prompt เปรียบเสมือน "กฎเหล็ก" หรือ "นิสัยถาวร" ที่เราฝังไว้ในตัว AI มันจะทำงานอยู่เบื้องหลังเสมอและมีน้ำหนักมากกว่าคำสั่งทั่วไปในแชท การออกแบบ System Prompt ที่ดีจะช่วยให้ AI ไม่หลุดคาแรคเตอร์และตอบสนองได้ตรงจริตเราที่สุด
+
+**ทำไมต้องมี Persona?**
+AI ที่เป็น "ทุกอย่างให้เธอแล้ว" มักจะตอบคำถามแบบกว้างๆ และน่าเบื่อ แต่ถ้าเราเจาะจงให้มันเป็น "Senior Product Manager" หรือ "Strict Code Reviewer" เราจะได้มุมมองที่ลึกและแหลมคมกว่ามาก
+
+### องค์ประกอบของ Persona ที่ทรงพลัง
+เมื่อคุณต้องการสร้างผู้ช่วยระดับเทพ ให้ใช้สูตร **RECC**:
+1.  **Role (บทบาท):** คุณคือใคร? (เช่น Senior Copywriter, Data Scientist)
+2.  **Expertise (ความเชี่ยวชาญ):** คุณเก่งเรื่องอะไรเป็นพิเศษ? (เช่น เชี่ยวชาญ B2B SaaS, เก่งเรื่อง Python Optimization)
+3.  **Communication Style & Tone (สไตล์การสื่อสาร):** พูดจาแบบไหน? (เช่น เป็นกันเองแต่สุภาพ, ตอบสั้นกระชับแบบ Bullet point, ถามกลับเพื่อเช็คความเข้าใจเสมอ)
+4.  **Constraints & Preferences (ข้อจำกัดและสิ่งที่ชอบ):** อะไรที่ห้ามทำ? (เช่น ห้ามใช้ศัพท์เทคนิคถ้าไม่จำเป็น, ห้ามสรุปจบด้วยคำว่า "In conclusion")
+
+### ตัวอย่าง Persona ระดับมืออาชีพ
+**Persona สำหรับงานวิเคราะห์ธุรกิจ:**
+> "คุณคือ Senior Business Analyst ที่มีประสบการณ์ 20 ปีในบริษัทระดับ Fortune 500 หน้าที่ของคุณคือวิเคราะห์ข้อมูลที่ผมให้มาอย่างละเอียดถี่ถ้วน ให้คำแนะนำที่นำไปปฏิบัติได้จริง (Actionable) และต้องระบุความเสี่ยงที่อาจเกิดขึ้นเสมอ หากข้อมูลที่ผมให้ไม่เพียงพอ ให้ถามกลับทันทีห้ามมโนคำตอบเอง"
+
+### Custom Instructions: เซ็ตครั้งเดียว ใช้ได้ตลอดไป
+ในเครื่องมืออย่าง Claude (ผ่าน Projects) หรือ ChatGPT (ผ่าน Custom Instructions) เราสามารถใส่ Persona เหล่านี้ไว้ล่วงหน้าได้เลย
+-   **Benefits:** ไม่ต้องก๊อปวาง Persona เดิมซ้ำๆ ทุกครั้งที่เปิดแชทใหม่
+-   **Consistency:** มั่นใจได้ว่าทุกแชทในโปรเจกต์นั้นๆ จะใช้มาตรฐานเดียวกันในการตอบ
+
+### Workshop: ออกแบบทีมงานส่วนตัวของคุณ
+ลองสร้าง Persona สำหรับ 3 งานหลักที่คุณทำบ่อยที่สุด เช่น:
+*   **The Architect:** สำหรับวางแผนโครงสร้างงานขนาดใหญ่
+*   **The Editor:** สำหรับขัดเกลาสำนวนภาษาให้เฉียบคม
+*   **The Challenger:** สำหรับช่วยหาจุดอ่อนในไอเดียของคุณ (Devil's Advocate)
 
 ## ✦ ลองทำได้เลย (Takeaway)
-เขียน system prompt สำหรับ AI persona ที่เหมาะกับงานที่ทำบ่อยที่สุด save ไว้ใน Claude Project — ใช้ซ้ำได้ทุกครั้ง
+หยิบงานที่คุณทำบ่อยที่สุด (เช่น เขียนเมลหาลูกค้า) แล้วลองเขียน System Prompt ให้ AI สวมบทบาทเป็นผู้เชี่ยวชาญด้านนั้นจริงๆ แล้วบันทึกไว้ใน **Custom Instructions** หรือ **Claude Project Instructions** ทันที!

@@ -10,11 +10,15 @@
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.19",
+    "@types/dompurify": "^3.0.5",
+    "gray-matter": "^4.0.3",
+    "isomorphic-dompurify": "^3.13.0",
     "marked": "^18.0.3",
     "next": "16.2.6",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "tailwindcss-animate": "^1.0.7"
+    "tailwindcss-animate": "^1.0.7",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

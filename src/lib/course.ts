@@ -1,32 +1,47 @@
-import fs from 'fs';
+import fs from 'fs/promises';
+import { existsSync } from 'fs';
 import path from 'path';
 import { marked } from 'marked';
+import matter from 'gray-matter';
+import { z } from 'zod';
 
 const ROOT_DIR = process.cwd();
 const CONTENT_DIR = path.join(ROOT_DIR, 'content');
 
-export interface Lesson {
-  title: string;
-  content: { title: string; details: string }[];
-  demos: string[];
-  tools: string[];
-  takeaway: string;
-  promptExample?: {
-    bad: string;
-    good: string;
-  };
-}
+// Zod schemas for validation
+const PromptExampleSchema = z.object({
+  bad: z.string(),
+  good: z.string(),
+});
 
-export interface ModuleData {
-  num: number;
-  title: string;
-  subtitle: string;
-  level: string;
-  time: string;
-  color: string;
-  textColor: string;
-  lessons: Lesson[];
-}
+const ContentItemSchema = z.object({
+  title: z.string(),
+  details: z.string(),
+});
+
+const LessonSchema = z.object({
+  title: z.string(),
+  content: z.array(ContentItemSchema),
+  demos: z.array(z.string()).default([]),
+  tools: z.array(z.string()).default([]),
+  takeaway: z.string(),
+  promptExample: PromptExampleSchema.optional(),
+});
+
+export type Lesson = z.infer<typeof LessonSchema>;
+
+const ModuleSchema = z.object({
+  num: z.number(),
+  title: z.string(),
+  subtitle: z.string(),
+  level: z.string(),
+  time: z.string(),
+  color: z.string(),
+  textColor: z.string(),
+  lessons: z.array(LessonSchema),
+});
+
+export type ModuleData = z.infer<typeof ModuleSchema>;
 
 const COLOR_MAP: Record<number, { color: string; textColor: string }> = {
   1: { color: '#dbeafe', textColor: '#1e40af' },
@@ -44,110 +59,143 @@ const COLOR_MAP: Record<number, { color: string; textColor: string }> = {
 export async function getCourseData(): Promise<ModuleData[]> {
   const courseData: ModuleData[] = [];
   
-  if (!fs.existsSync(CONTENT_DIR)) return [];
+  if (!existsSync(CONTENT_DIR)) return [];
 
-  const dirs = fs.readdirSync(CONTENT_DIR)
-    .filter(f => fs.statSync(path.join(CONTENT_DIR, f)).isDirectory() && /^\d+/.test(f))
-    .sort((a, b) => parseInt(a) - parseInt(b));
+  try {
+    const entries = await fs.readdir(CONTENT_DIR, { withFileTypes: true });
+    const dirs = entries
+      .filter(entry => entry.isDirectory() && /^\d+/.test(entry.name))
+      .map(entry => entry.name)
+      .sort((a, b) => parseInt(a) - parseInt(b));
 
-  for (const dirName of dirs) {
-    const dirPath = path.join(CONTENT_DIR, dirName);
-    const moduleNum = parseInt(dirName.split('-')[0]);
-    
-    const readmePath = path.join(dirPath, 'README.md');
-    if (!fs.existsSync(readmePath)) continue;
-    
-    const readmeContent = fs.readFileSync(readmePath, 'utf8');
-    const titleMatch = readmeContent.match(/# Module \d+: (.*)/);
-    const subtitleMatch = readmeContent.match(/\*\*Subtitle:\*\* (.*)/);
-    const levelMatch = readmeContent.match(/\*\*Level:\*\* (.*)/);
-    const timeMatch = readmeContent.match(/\*\*Duration:\*\* (.*)/);
-    
-    const moduleInfo: ModuleData = {
-      num: moduleNum,
-      title: titleMatch ? titleMatch[1].trim() : dirName,
-      subtitle: subtitleMatch ? subtitleMatch[1].trim() : '',
-      level: levelMatch ? levelMatch[1].trim() : 'beginner',
-      time: timeMatch ? timeMatch[1].trim() : '',
-      ...(COLOR_MAP[moduleNum] || { color: '#f5f4f0', textColor: '#1a1916' }),
-      lessons: []
-    };
-
-    const lessonFiles = fs.readdirSync(dirPath)
-      .filter(f => f.endsWith('.md') && f !== 'README.md')
-      .sort();
-
-    for (const lessonFile of lessonFiles) {
-      const lessonPath = path.join(dirPath, lessonFile);
-      const lessonContent = fs.readFileSync(lessonPath, 'utf8').replace(/\r\n/g, '\n');
+    for (const dirName of dirs) {
+      const dirPath = path.join(CONTENT_DIR, dirName);
+      const moduleNum = parseInt(dirName.split('-')[0]);
       
-      const lessonTitleMatch = lessonContent.match(/# Lesson \d+: (.*)/);
-      const lessonTitle = lessonTitleMatch ? lessonTitleMatch[1].trim() : lessonFile;
+      const readmePath = path.join(dirPath, 'README.md');
+      if (!existsSync(readmePath)) continue;
       
-      const lesson: Lesson = {
-        title: lessonTitle,
-        content: [],
-        demos: [],
-        tools: [],
-        takeaway: ''
+      const readmeFile = await fs.readFile(readmePath, 'utf8');
+      const { content: readmeContent, data: readmeFrontmatter } = matter(readmeFile);
+
+      // Fallback to regex if frontmatter is missing
+      const titleMatch = readmeContent.match(/# Module \d+: (.*)/);
+      const subtitleMatch = readmeContent.match(/\*\*Subtitle:\*\* (.*)/);
+      const levelMatch = readmeContent.match(/\*\*Level:\*\* (.*)/);
+      const timeMatch = readmeContent.match(/\*\*Duration:\*\* (.*)/);
+      
+      const moduleInfo: Omit<ModuleData, 'lessons'> = {
+        num: moduleNum,
+        title: readmeFrontmatter.title || (titleMatch ? titleMatch[1].trim() : dirName),
+        subtitle: readmeFrontmatter.subtitle || (subtitleMatch ? subtitleMatch[1].trim() : ''),
+        level: readmeFrontmatter.level || (levelMatch ? levelMatch[1].trim() : 'beginner'),
+        time: readmeFrontmatter.time || (timeMatch ? timeMatch[1].trim() : ''),
+        ...(COLOR_MAP[moduleNum] || { color: '#f5f4f0', textColor: '#1a1916' }),
       };
 
-      // Split by ## headers at the start of a line
-      const sections = lessonContent.split(/^## /m).filter(s => s.trim());
-      
-      for (const section of sections) {
-        const lines = section.split('\n');
-        const header = lines[0].trim().toLowerCase();
-        const body = lines.slice(1).join('\n').trim();
+      const files = await fs.readdir(dirPath);
+      const lessonFiles = files
+        .filter(f => f.endsWith('.md') && f !== 'README.md')
+        .sort();
 
-        if (header.includes('เนื้อหา') || header.includes('content')) {
-          if (body.includes('### ')) {
-            const parts = body.split(/^### /m).filter(p => p.trim());
-            lesson.content = parts.map(part => {
-              const pLines = part.split('\n');
-              const title = pLines[0].trim();
-              const pBody = pLines.slice(1).join('\n').trim();
-              const details = marked.parse(pBody, { async: false });
-              return {
-                title: title,
-                details: typeof details === 'string' ? details : ''
-              };
+      const lessons: Lesson[] = [];
+      for (const lessonFile of lessonFiles) {
+        const lessonPath = path.join(dirPath, lessonFile);
+        const lessonFileContent = await fs.readFile(lessonPath, 'utf8');
+        const { content: lessonContent, data: lessonFrontmatter } = matter(lessonFileContent);
+        
+        // If lesson has frontmatter, use it. Otherwise, use the legacy parser.
+        if (Object.keys(lessonFrontmatter).length > 0) {
+          try {
+            const parsedLesson = LessonSchema.parse({
+              ...lessonFrontmatter,
+              // Markdown content fields might need explicit parsing if they are strings in frontmatter
+              takeaway: await marked.parse(lessonFrontmatter.takeaway || ''),
+              content: await Promise.all((lessonFrontmatter.content || []).map(async (item: any) => ({
+                title: item.title,
+                details: await marked.parse(item.details || ''),
+              }))),
             });
-          } else {
-            lesson.content = body.split('\n')
-              .filter(line => line.trim().startsWith('*'))
-              .map(line => ({ 
-                title: line.replace(/^\*\s*/, '').trim(),
-                details: '' 
-              }));
-          }
-        } else if (header.includes('demo')) {
-          lesson.demos = body.split('\n')
-            .filter(line => line.trim().startsWith('*'))
-            .map(line => line.replace(/^\*\s*/, '').trim());
-        } else if (header.includes('เครื่องมือ') || header.includes('tools')) {
-          lesson.tools = body.split('\n')
-            .filter(line => line.trim().startsWith('*'))
-            .map(line => line.replace(/^\*\s*/, '').trim());
-        } else if (header.includes('ลองทำได้เลย') || header.includes('takeaway')) {
-          const details = marked.parse(body, { async: false });
-          lesson.takeaway = typeof details === 'string' ? details : body;
-        } else if (header.includes('ตัวอย่าง prompt') || header.includes('prompt example')) {
-          const badMatch = body.match(/\* \*\*แบบที่แย่:\*\* (.*)/);
-          const goodMatch = body.match(/\* \*\*แบบที่ดี:\*\* (.*)/);
-          if (badMatch || goodMatch) {
-            lesson.promptExample = {
-              bad: badMatch ? badMatch[1].trim() : '',
-              good: goodMatch ? goodMatch[1].trim() : ''
-            };
+            lessons.push(parsedLesson);
+            continue;
+          } catch (e) {
+            console.error(`Error parsing lesson frontmatter in ${lessonFile}:`, e);
           }
         }
+
+        // Legacy parser logic
+        const normalizedContent = lessonContent.replace(/\r\n/g, '\n');
+        const lessonTitleMatch = normalizedContent.match(/# Lesson \d+: (.*)/);
+        const lessonTitle = lessonTitleMatch ? lessonTitleMatch[1].trim() : lessonFile;
+        
+        const lesson: Lesson = {
+          title: lessonTitle,
+          content: [],
+          demos: [],
+          tools: [],
+          takeaway: ''
+        };
+
+        const sections = normalizedContent.split(/^## /m).filter(s => s.trim());
+        
+        for (const section of sections) {
+          const lines = section.split('\n');
+          const header = lines[0].trim().toLowerCase();
+          const body = lines.slice(1).join('\n').trim();
+
+          if (header.includes('เนื้อหา') || header.includes('content')) {
+            if (body.includes('### ')) {
+              const parts = body.split(/^### /m).filter(p => p.trim());
+              lesson.content = await Promise.all(parts.map(async part => {
+                const pLines = part.split('\n');
+                const title = pLines[0].trim();
+                const pBody = pLines.slice(1).join('\n').trim();
+                const details = await marked.parse(pBody);
+                return {
+                  title: title,
+                  details: details
+                };
+              }));
+            } else {
+              lesson.content = body.split('\n')
+                .filter(line => line.trim().startsWith('*'))
+                .map(line => ({ 
+                  title: line.replace(/^\*\s*/, '').trim(),
+                  details: '' 
+                }));
+            }
+          } else if (header.includes('demo')) {
+            lesson.demos = body.split('\n')
+              .filter(line => line.trim().startsWith('*'))
+              .map(line => line.replace(/^\*\s*/, '').trim());
+          } else if (header.includes('เครื่องมือ') || header.includes('tools')) {
+            lesson.tools = body.split('\n')
+              .filter(line => line.trim().startsWith('*'))
+              .map(line => line.replace(/^\*\s*/, '').trim());
+          } else if (header.includes('ลองทำได้เลย') || header.includes('takeaway')) {
+            lesson.takeaway = await marked.parse(body);
+          } else if (header.includes('ตัวอย่าง prompt') || header.includes('prompt example')) {
+            const badMatch = body.match(/\* \*\*แบบที่แย่:\*\* (.*)/);
+            const goodMatch = body.match(/\* \*\*แบบที่ดี:\*\* (.*)/);
+            if (badMatch || goodMatch) {
+              lesson.promptExample = {
+                bad: badMatch ? badMatch[1].trim() : '',
+                good: goodMatch ? goodMatch[1].trim() : ''
+              };
+            }
+          }
+        }
+        lessons.push(lesson);
       }
 
-      moduleInfo.lessons.push(lesson);
+      courseData.push({
+        ...moduleInfo,
+        lessons
+      });
     }
-
-    courseData.push(moduleInfo);
+  } catch (err) {
+    console.error('Error reading course data:', err);
+    return [];
   }
 
   return courseData;
